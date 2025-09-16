@@ -1,0 +1,199 @@
+/* Enhanced Resume Templates Section Styling */
+.resume-section {
+    padding: 60px 0;
+    background: #f0f8ff;
+    position: relative;
+}
+
+.resume-section .section-title {
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.resume-section .section-subtitle {
+    text-align: center;
+    margin-bottom: 50px;
+    font-size: 1.1rem;
+    color: #0D47A1;
+    max-width: 800px;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.resume-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.resume-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 40px;
+}
+
+.resume-card {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(13, 71, 161, 0.1);
+    transition: all 0.3s ease;
+    overflow: hidden;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    border: 1px solid #E3F2FD;
+}
+
+.resume-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(13, 71, 161, 0.15);
+}
+
+.resume-card-header {
+    padding: 20px;
+    background: linear-gradient(135deg, rgba(13, 71, 161, 0.05) 0%, rgba(33, 150, 243, 0.05) 100%);
+    border-bottom: 1px solid #E3F2FD;
+    display: flex;
+    align-items: center;
+}
+
+.resume-card-icon {
+    width: 48px;
+    height: 48px;
+    background: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 15px;
+    box-shadow: 0 4px 8px rgba(13, 71, 161, 0.08);
+    color: #1A237E;
+}
+
+.resume-card-title {
+    font-weight: 600;
+    font-size: 1.1rem;
+    margin: 0;
+    color: #0D47A1;
+}
+
+.resume-card-content {
+    padding: 20px;
+    flex-grow: 1;
+}
+
+.resume-card-description {
+    color: #0D47A1;
+    margin-bottom: 20px;
+    line-height: 1.5;
+}
+
+.resume-card-footer {
+    padding: 15px 20px;
+    border-top: 1px solid #E3F2FD;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.resume-card-meta {
+    color: #2196F3;
+    font-size: 0.9rem;
+}
+
+.resume-download-btn {
+    display: inline-flex;
+    align-items: center;
+    padding: 8px 16px;
+    background: #1A237E;
+    background: linear-gradient(135deg, #1A237E 0%, #2196F3 100%);
+    color: white;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: all 0.3s ease;
+}
+
+.resume-download-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(13, 71, 161, 0.3);
+}
+
+.resume-download-btn svg {
+    margin-right: 6px;
+}
+
+/* Tips Section */
+.resume-tips-container {
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 15px rgba(13, 71, 161, 0.08);
+    padding: 30px;
+    margin-top: 40px;
+    border: 1px solid #E3F2FD;
+}
+
+.resume-tips-title {
+    font-size: 1.5rem;
+    font-weight: 600;
+    margin-bottom: 20px;
+    color: #0D47A1;
+    display: flex;
+    align-items: center;
+}
+
+.resume-tips-title svg {
+    margin-right: 10px;
+    color: #2196F3;
+}
+
+.resume-tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.resume-tip-card {
+    background: #f0f8ff;
+    border-radius: 8px;
+    padding: 20px;
+    border-left: 4px solid;
+}
+
+.resume-tip-card.tip-1 {
+    border-left-color: #1A237E;
+}
+
+.resume-tip-card.tip-2 {
+    border-left-color: #2196F3;
+}
+
+.resume-tip-card.tip-3 {
+    border-left-color: #0D47A1;
+}
+
+.resume-tip-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 1.1rem;
+    color: #1A237E;
+}
+
+.resume-tip-card p {
+    margin: 0;
+    color: #0D47A1;
+    line-height: 1.6;
+}
+
+@media (max-width: 768px) {
+    .resume-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .resume-tips-grid {
+        grid-template-columns: 1fr;
+    }
+}

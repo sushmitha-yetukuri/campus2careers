@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Explore Companies - Campus2Careers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/companies.css" />
+    <style>
+      /* Make company card links look and behave properly */
+      .company-card-link {
+        text-decoration: none;
+        color: inherit;
+        display: block;
+        cursor: pointer;
+      }
+      
+      .company-card-link:hover {
+        text-decoration: none;
+      }
+      
+      /* Ensure all buttons in company cards don't trigger navigation on their own */
+      .company-card .actions button {
+        pointer-events: none;
+      }
+    </style>
+      <link rel="stylesheet" href="../static/styles/footer-fix.css">
+</head>
+  <body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Campus2Careers</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/templates/index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="/templates/companies.html" class="nav-link active">Companies</a>
+                    <div class="dropdown-menu">
+                        <a href="/templates/company_pages/delloite.html" class="dropdown-item">
+                            <img src="../static/assets/logos/deloitte.jpg" alt="Deloitte">
+                            Deloitte
+                        </a>
+                        <a href="/templates/company_pages/accenture.html" class="dropdown-item">
+                            <img src="../static/assets/logos/accenture.jpg" alt="Accenture">
+                            Accenture
+                        </a>
+                        <a href="/templates/company_pages/tcs.html" class="dropdown-item">
+                            <img src="../static/assets/logos/tcs.jpg" alt="TCS">
+                            TCS
+                        </a>
+                        <a href="company_pages/hcl.html" class="dropdown-item">
+                            <img src="../static/assets/logos/hcl-technologies.jpg" alt="HCL Tech">
+                            HCL Tech
+                        </a>
+                        <a href="/templates/company_pages/capgemini.html" class="dropdown-item">
+                            <img src="../static/assets/logos/capgemini.jpg" alt="Capgemini">
+                            Capgemini
+                        </a>
+                        <a href="/templates/company_pages/tech_mahindra.html" class="dropdown-item">
+                            <img src="../static/assets/logos/techmahindra.jpg" alt="Tech Mahindra">
+                            Tech Mahindra
+                        </a>
+                        <a href="/templates/company_pages/cognizant.html" class="dropdown-item">
+                            <img src="../static/assets/logos/cognizant.jpg" alt="Cognizant">
+                            Cognizant
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/templates/companies.html" class="dropdown-item view-all">
+                            View All Companies →
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/templates/prep.html" class="nav-link">Prep Material</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/templates/about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-container">
+                <h1 class="hero-title">Explore Companies</h1>
+                <p class="hero-subtitle">Browse companies that visit our campus and explore questions, stats, and interview experiences.</p>
+            </div>
+        </section>
+
+        <!-- Companies Section -->
+        <section class="companies-section">
+            <div class="container">
+      <!-- Sidebar Filters -->
+      <div class="sidebar">
+        <h3>Filter Companies</h3>
+        <input type="text" placeholder="🔍 Search by Company Name" />
+        <select>
+          <option>Filter by Role</option>
+          <option>SDE</option>
+          <option>Analyst</option>
+          <option>Core</option>
+        </select>
+        <select>
+          <option>Filter by CGPA</option>
+          <option>7.0</option>
+          <option>7.0+</option>
+          <option>8.0+</option>
+        </select>
+        <select>
+          <option>Filter by Package</option>
+          <option>0-6 LPA</option>
+          <option>6-12 LPA</option>
+          <option>12+ LPA</option>
+        </select>
+        <select>
+          <option>Filter by Department</option>
+          <option>CSE</option>
+          <option>ECE</option>
+          <option>ME</option>
+        </select>
+      </div>
+
+      <!-- Company Cards Grid -->
+      <div class="company-grid">
+        <a href="/templates/company_pages/accenture.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/accenture.jpg"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>Accenture</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/capgemini.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/capgemini.jpg"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>Capgemini</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/cognizant.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/cognizant.png"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>Cognizant</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/delloite.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card" id="deloitte">
+            <img
+              src="/static/assets/logos/deloitte.png"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>Deloitte</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/hcl.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/hcl-technologies.jpg"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>HCL</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/tcs.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/tcs.jpg"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>TCS</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+
+        <a href="/templates/company_pages/tech_mahindra.html" target="_blank" rel="noopener noreferrer" class="company-card-link">
+          <div class="company-card">
+            <img
+              src="/static/assets/logos/techmahindra.png"
+              alt="Company Logo"
+              class="company-logo"
+            />
+            <h3>Tech Mahindra</h3>
+            <p>Hires for SDE, Avg Package 6 LPA</p>
+            <div class="tags">SDE | CGPA 6.5+ | 6 LPA | CSE, ECE</div>
+            <div class="actions">
+              <button>View More</button>
+              <button>Interview Qs</button>
+              <button>Stats</button>
+            </div>
+          </div>
+        </a>
+      </div>
+    </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>Campus2Careers</h3>
+                        <p>Your One-Stop Destination for All Campus Placements</p>
+                    </div>
+                </div>
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="/templates/index.html">Home</a></li>
+                        <li><a href="/templates/companies.html">Companies</a></li>
+                        <li><a href="/templates/about.html">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-section">
+                    <h4>Contact</h4>
+                    <p>Email: mrcet2004@gmail.com</p>
+                    <p>Phone: +91 7207034237</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2025 Campus2Careers. All rights reserved.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="/scripts/companies.js"></script>
+  </body>
+</html>

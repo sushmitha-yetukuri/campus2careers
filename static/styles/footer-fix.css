@@ -1,0 +1,60 @@
+/* Footer Fix Styles - Enhanced */
+html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* Multiple selectors to catch all main content containers */
+.main-content, main, .content-wrapper, .page-content {
+    flex: 1 0 auto; /* This ensures content takes up all space except footer */
+    display: block;
+    width: 100%;
+}
+
+/* Resume templates specific fixes */
+.resume-section {
+    order: 0; /* Ensures the resume section comes before the footer in flex ordering */
+    position: relative; /* Establish stacking context */
+    z-index: 2; /* Higher than footer */
+}
+
+/* Footer always at the bottom */
+.footer {
+    margin-top: auto; /* Push footer to bottom */
+    flex-shrink: 0; /* Prevent footer from shrinking */
+    width: 100%; /* Full width */
+    order: 999; /* Ensure footer is last in flex layout */
+    position: relative;
+    z-index: 1;
+}
+
+/* Ensure content sections have proper spacing */
+.content-section {
+    margin-bottom: 0;
+    padding-bottom: 2rem;
+}
+
+/* Fix z-index and positioning issues */
+.navbar {
+    z-index: 1000;
+}
+
+/* Additional fix for special cases */
+@media screen and (min-height: 800px) {
+    /* For taller screens, ensure content fills available space */
+    body {
+        min-height: 100vh;
+    }
+    
+    /* Ensure the footer stays at the bottom */
+    .footer {
+        margin-top: auto;
+    }
+}

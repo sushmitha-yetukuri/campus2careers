@@ -1,0 +1,1742 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deloitte Hiring Process - Campus2Careers</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <link rel="stylesheet" href="/static/styles/companies.css">
+    <link rel="stylesheet" href="/static/styles/footer-fix.css">
+    <link rel="stylesheet" href="/static/styles/resume-templates.css">
+    <style>
+        /* Company-specific styles */
+        .company-hero {
+            background: linear-gradient(135deg, #1A237E 0%, #2196F3 100%);
+            color: white;
+            padding: 120px 0 80px;
+            text-align: center;
+            position: relative;
+            overflow: visible;
+            display: flex;
+            align-items: center;
+            min-height: 600px;
+        }
+
+        .company-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .company-logo-hero {
+            width: 120px;
+            height: 120px;
+            background: white;
+            border-radius: 20px;
+            padding: 20px;
+            margin: 0 auto 30px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+            position: relative;
+            z-index: 2;
+        }
+
+        .company-logo-hero img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .company-title {
+            font-size: 3rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .company-subtitle {
+            font-size: 1.2rem;
+            opacity: 0.9;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero-container {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+            gap: 40px;
+            overflow: visible;
+        }
+
+        .hero-content {
+            flex: 1;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            min-height: 400px;
+            padding: 0 40px;
+        }
+
+        .hero-sidebar {
+            position: relative;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            border-radius: 15px;
+            padding: 20px 0;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            z-index: 1001;
+            width: 280px;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            flex-shrink: 0;
+            overflow: visible;
+        }
+
+        .sidebar-title {
+            color: #1A237E;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 20px;
+            padding: 0 20px;
+            border-bottom: 2px solid #e0e0e0;
+            padding-bottom: 15px;
+        }
+
+        .sidebar-nav {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .sidebar-nav li {
+            position: relative;
+        }
+
+        .sidebar-nav a {
+            display: block;
+            padding: 12px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover {
+            background: rgba(33, 150, 243, 0.1);
+            border-left-color: #2196F3;
+            color: #1A237E;
+        }
+
+        .sidebar-nav a.active {
+            background: rgba(33, 150, 243, 0.15);
+            border-left-color: #2196F3;
+            color: #1A237E;
+            font-weight: 600;
+        }
+
+        .sidebar-nav .dropdown {
+            position: relative;
+            overflow: visible;
+        }
+
+        .sidebar-nav .dropdown > a::after {
+            content: '▶';
+            float: right;
+            font-size: 0.8rem;
+            transition: transform 0.3s ease;
+        }
+
+        .sidebar-nav .dropdown:hover > a::after {
+            transform: rotate(90deg);
+        }
+
+        .sidebar-dropdown {
+            position: absolute;
+            left: 100%;
+            top: 0;
+            background: white;
+            backdrop-filter: blur(10px);
+            border-radius: 10px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.2);
+            min-width: 200px;
+            max-height: 400px;
+            overflow-y: auto;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateX(-10px);
+            transition: all 0.3s ease;
+            border: 1px solid rgba(0, 0, 0, 0.1);
+            z-index: 9999;
+        }
+
+        .sidebar-nav .dropdown:hover .sidebar-dropdown {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0);
+        }
+
+        .sidebar-dropdown a {
+            padding: 10px 15px;
+            font-size: 0.9rem;
+            border-left: none;
+            border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+        }
+
+        .sidebar-dropdown a:last-child {
+            border-bottom: none;
+        }
+
+        .sidebar-dropdown a:hover {
+            background: rgba(33, 150, 243, 0.1);
+            color: #1A237E;
+        }
+
+        /* Scrollbar for dropdown */
+        .sidebar-dropdown::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .sidebar-dropdown::-webkit-scrollbar-track {
+            background: rgba(0, 0, 0, 0.1);
+            border-radius: 3px;
+        }
+
+        .sidebar-dropdown::-webkit-scrollbar-thumb {
+            background: rgba(33, 150, 243, 0.5);
+            border-radius: 3px;
+        }
+
+        .sidebar-dropdown::-webkit-scrollbar-thumb:hover {
+            background: rgba(33, 150, 243, 0.7);
+        }
+
+        /* Resume Templates Styling */
+        .resume-templates-container {
+            padding: 20px 0;
+        }
+        
+        .resume-category {
+            margin-bottom: 40px;
+        }
+        
+        .resume-category h3 {
+            color: #1A237E;
+            font-size: 1.4rem;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+        
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+        
+        .template-card {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            text-decoration: none;
+            color: #333;
+            transition: all 0.3s ease;
+            border: 1px solid #e0e0e0;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-color: #2196F3;
+        }
+        
+        .template-icon {
+            background: rgba(33, 150, 243, 0.1);
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            color: #1A237E;
+            flex-shrink: 0;
+        }
+        
+        .template-info h4 {
+            margin: 0 0 5px 0;
+            font-size: 1.1rem;
+            color: #1A237E;
+        }
+        
+        .template-info p {
+            margin: 0;
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .resume-tips {
+            background: #f8f9fa;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #2196F3;
+        }
+        
+        .resume-tips h3 {
+            color: #1A237E;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        
+        .resume-tips ul {
+            padding-left: 20px;
+        }
+        
+        .resume-tips li {
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        @media (max-width: 768px) {
+            .templates-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Content section visibility */
+        .content-section {
+            display: none;
+        }
+
+        .content-section.active {
+            display: block;
+        }
+
+        .rounds-section {
+            display: none;
+        }
+
+        .rounds-section.active {
+            display: block;
+        }
+
+        .technical-questions {
+            display: none;
+        }
+
+        .technical-questions.active {
+            display: block;
+        }
+
+        .resources-section {
+            display: none;
+        }
+
+        .resources-section.active {
+            display: block;
+        }
+
+        .content-section.active {
+            padding: 80px 0;
+            background: #f8f9fa;
+        }
+
+        .content-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            font-weight: 600;
+            color: #1A237E;
+            text-align: center;
+            margin-bottom: 50px;
+            position: relative;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: -10px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #2196F3, #1A237E);
+            border-radius: 2px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            margin-bottom: 60px;
+        }
+
+        .info-card {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 5px 20px rgba(26, 35, 126, 0.1);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            border-left: 5px solid #2196F3;
+        }
+
+        .info-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(26, 35, 126, 0.15);
+        }
+
+        .info-card h3 {
+            color: #1A237E;
+            font-size: 1.4rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .info-card .icon {
+            width: 24px;
+            height: 24px;
+            background: #2196F3;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .info-card p, .info-card ul {
+            color: #555;
+            line-height: 1.6;
+            margin-bottom: 10px;
+        }
+
+        .info-card ul {
+            padding-left: 20px;
+        }
+
+        .info-card li {
+            margin-bottom: 8px;
+        }
+
+        .rounds-section {
+            background: white;
+            padding: 80px 0;
+        }
+
+        .round-card {
+            background: #f8f9fa;
+            border-radius: 15px;
+            padding: 40px;
+            margin-bottom: 30px;
+            border-left: 5px solid #4CAF50;
+            position: relative;
+        }
+
+        .round-card h3 {
+            color: #1A237E;
+            font-size: 1.8rem;
+            font-weight: 600;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .round-number {
+            background: #4CAF50;
+            color: white;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.2rem;
+        }
+
+        .topics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            margin-top: 60px;
+        }
+
+        .topic-card {
+            background: white;
+            border-radius: 12px;
+            padding: 25px;
+            box-shadow: 0 3px 15px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .topic-card:hover {
+            transform: translateY(-3px);
+        }
+
+        .topic-card h4 {
+            color: #1A237E;
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .topic-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .topic-list li {
+            padding: 5px 0;
+            color: #666;
+            position: relative;
+            padding-left: 20px;
+        }
+
+        .topic-list li::before {
+            content: '•';
+            color: #2196F3;
+            font-weight: bold;
+            position: absolute;
+            left: 0;
+        }
+
+        .pattern-table {
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin: 40px 0;
+        }
+
+        .pattern-table table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+
+        .pattern-table th {
+            background: #1A237E;
+            color: white;
+            padding: 20px;
+            text-align: left;
+            font-weight: 600;
+        }
+
+        .pattern-table td {
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            color: #555;
+        }
+
+        .pattern-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .technical-questions {
+            background: #f8f9fa;
+            padding: 80px 0;
+        }
+
+        .question-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            border-left: 4px solid #FF9800;
+        }
+
+        .question-card p {
+            margin: 0;
+            color: #555;
+            font-weight: 500;
+        }
+
+        .resources-section {
+            background: #1A237E;
+            color: white;
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 20px;
+            margin-top: 40px;
+        }
+
+        .resource-link {
+            background: rgba(255,255,255,0.1);
+            border-radius: 10px;
+            padding: 20px;
+            text-decoration: none;
+            color: white;
+            transition: background 0.3s ease;
+            border: 1px solid rgba(255,255,255,0.2);
+        }
+
+        .resource-link:hover {
+            background: rgba(255,255,255,0.2);
+            color: white;
+        }
+
+        @media (max-width: 768px) {
+            .company-title {
+                font-size: 2rem;
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .topics-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pattern-table {
+                overflow-x: auto;
+            }
+
+            .hero-sidebar {
+                width: 90%;
+                max-width: 300px;
+                margin: 0 auto 30px auto;
+            }
+
+            .company-hero {
+                flex-direction: column;
+                padding: 80px 0 40px;
+            }
+
+            .hero-container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .hero-content {
+                padding: 0 20px;
+                width: 100%;
+            }
+
+            .sidebar-dropdown {
+                position: static;
+                opacity: 1;
+                visibility: visible;
+                transform: none;
+                box-shadow: none;
+                background: rgba(240, 240, 240, 0.8);
+                margin-top: 5px;
+                border-radius: 8px;
+                display: none;
+                max-height: none;
+                overflow-y: visible;
+            }
+
+            .sidebar-nav .dropdown:hover .sidebar-dropdown {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="main-content">
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Campus2Careers</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/templates/index.html" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="/templates/companies.html" class="nav-link active">Companies</a>
+                    <div class="dropdown-menu">
+                        <a href="/templates/company_pages/delloite.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/deloitte.jpg" alt="Deloitte">
+                            Deloitte
+                        </a>
+                        <a href="/templates/company_pages/accenture.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/accenture.jpg" alt="Accenture">
+                            Accenture
+                        </a>
+                        <a href="/templates/company_pages/tcs.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/tcs.jpg" alt="TCS">
+                            TCS
+                        </a>
+                        <a href="/templates/company_pages/hcl.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/hcl-technologies.jpg" alt="HCL Tech">
+                            HCL Tech
+                        </a>
+                        <a href="/templates/company_pages/capgemini.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/capgemini.jpg" alt="Capgemini">
+                            Capgemini
+                        </a>
+                        <a href="/templates/company_pages/tech_mahindra.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/techmahindra.jpg" alt="Tech Mahindra">
+                            Tech Mahindra
+                        </a>
+                        <a href="/templates/company_pages/cognizant.html" class="dropdown-item">
+                            <img src="../../static/assets/logos/cognizant.jpg" alt="Cognizant">
+                            Cognizant
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/templates/companies.html" class="dropdown-item view-all">
+                            View All Companies →
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/templates/prep.html" class="nav-link">Prep Material</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/templates/about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Company Hero Section -->
+    <section class="company-hero">
+        <div class="hero-container">
+            <!-- Sidebar Navigation -->
+            <div class="hero-sidebar">
+                <h3 class="sidebar-title">Quick Navigation</h3>
+                <ul class="sidebar-nav">
+                    <li><a href="#about-company">About the Company</a></li>
+                    <li><a href="#recruitment-process">Recruitment Process</a></li>
+                    <li><a href="#prev-papers">Interview Tips</a></li>
+                    <li class="dropdown">
+                        <a href="#subjects">Technical Subjects</a>
+                        <div class="sidebar-dropdown">
+                            <a href="/static/assets/documents/Deloitte/JAVA-Deloitte%20(1).pdf" target="_blank">Java</a>
+                            <a href="/static/assets/documents/Deloitte/DATABASE%20MANAGEMENT%20SYSTEM-DELOITTE.pdf" target="_blank">DBMS</a>
+                            <a href="/static/assets/documents/Deloitte/Deloitte%20C%20Programming%20Placement%20Material.pdf" target="_blank">C Programming</a>
+                            <a href="/static/assets/documents/Deloitte/PYTHON-DELOITTE[1].pdf" target="_blank">Python</a>
+                            <a href="/static/assets/documents/Deloitte/Deloitte_CN.pdf" target="_blank">Computer Networks</a>
+                            <a href="/static/assets/documents/Deloitte/OS-Deloitte.pdf" target="_blank">Operating Systems</a>
+                            <a href="/static/assets/documents/Deloitte/SOFTWARE%20ENGINEERING-Deloitte.pdf" target="_blank">Software Engineering</a>
+                            <a href="/static/assets/documents/Deloitte/FSD-Material-Deloitte.pdf" target="_blank">Full Stack Development</a>
+                        </div>
+                    </li>
+                    <li><a href="#resume-templates">Resume Templates</a></li>
+                    <li><a href="#alumni-experience">Alumni Experience</a></li>
+                    <li><a href="#resource-links">Resource Links</a></li>
+                </ul>
+            </div>
+
+            <div class="hero-content">
+                <div class="company-logo-hero">
+                    <img src="../../static/assets/logos/deloitte.jpg" alt="Deloitte Logo">
+                </div>
+                <h1 class="company-title">Deloitte</h1>
+                <p class="company-subtitle">Complete Hiring Process Guide & Preparation Material</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Company Section -->
+    <section class="content-section active" id="about-company">
+        <div class="content-container">
+            <h2 class="section-title">About Deloitte</h2>
+            
+            <!-- Company Overview -->
+            <div class="company-about-content">
+                <p>Deloitte is one of the "Big Four" professional services firms in the world, providing audit, consulting, tax, risk advisory, financial advisory, and legal services to clients across industries. With operations in over 150 countries and territories, Deloitte combines global expertise with local insights to deliver high-impact solutions.</p>
+                
+                <p>Founded in <strong>1845</strong> in London, England, Deloitte has grown to become a global leader in professional services. The company's global headquarters are located in London, UK, while its India headquarters are situated in Mumbai, Maharashtra.</p>
+                
+                <p>With over <strong>450,000+</strong> employees globally as of 2024, Deloitte serves an impressive client base that includes <strong>90%</strong> of Fortune 500 companies. The firm is known for its innovative approach to solving complex business challenges and helping organizations navigate digital transformation.</p>
+            </div>
+
+            <!-- Deloitte India -->
+            <h3 style="color: #1A237E; font-size: 1.8rem; margin: 40px 0 20px 0;">Deloitte India</h3>
+            <div class="company-about-content">
+                <p>Deloitte India plays a significant role in delivering digital transformation, consulting, auditing, and risk services to global clients. The company actively hires from top universities and engineering colleges across India, making it an attractive destination for fresh graduates.</p>
+                
+                <p>The organization is ranked consistently in Fortune's Best Companies to Work For and is known for its exceptional work culture and extensive learning opportunities. Employees benefit from clear career growth paths and comprehensive training programs.</p>
+                
+                <p>Deloitte India offers employees global exposure and the opportunity to work in cross-functional teams. This provides valuable international experience and helps in developing diverse skill sets that are highly valued in the global market.</p>
+            </div>
+
+            <!-- Job Roles -->
+            <h3 style="color: #1A237E; font-size: 1.8rem; margin: 40px 0 20px 0;">🧑‍💻 Common Job Roles for Freshers</h3>
+            <div class="pattern-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Role</th>
+                            <th>Description</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><strong>Analyst</strong></td>
+                            <td>Entry-level consulting/audit/tax position with client exposure</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Business Technology Analyst (BTA)</strong></td>
+                            <td>Tech-focused role – software, analytics, cloud, etc.</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Risk Advisory Associate</strong></td>
+                            <td>Deals with enterprise risk, compliance, and cybersecurity</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Tax Analyst</strong></td>
+                            <td>Financial compliance and corporate taxation</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Consulting Associate</strong></td>
+                            <td>Helps clients solve business and tech challenges</td>
+                        </tr>
+                        <tr>
+                            <td><strong>Cybersecurity Associate</strong></td>
+                            <td>Focuses on cybersecurity solutions and risk management</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <!-- Eligibility Criteria -->
+            <h3 style="color: #1A237E; font-size: 1.8rem; margin: 40px 0 20px 0;">Eligibility Criteria</h3>
+            <div class="company-about-content">
+                <p>To be eligible for Deloitte's campus recruitment process, candidates must meet specific academic and professional requirements. The company primarily recruits <strong>BTech</strong> graduates from various engineering disciplines.</p>
+                
+                <p>Academic performance is a key criterion, with candidates required to maintain a minimum of <strong>65% marks or 6.5 CGPA</strong> throughout their academic career. This ensures that only academically strong candidates are considered for the selection process.</p>
+                
+                <p>Deloitte maintains a strict <strong>no active backlog policy</strong>, meaning candidates should have cleared all their academic subjects without any pending backlogs at the time of application. Additionally, the assessment process follows a <strong>no negative marking</strong> system, allowing candidates to attempt questions without the fear of losing marks for incorrect answers.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rounds Section -->
+    <section class="rounds-section" id="recruitment-process">
+        <div class="content-container">
+            <h2 class="section-title">Hiring Process Rounds</h2>
+            
+            <!-- Test Pattern Table -->
+            <div class="pattern-table" style="margin-bottom: 40px;">
+                <h3 style="margin-bottom: 20px; color: var(--primary-blue);">Deloitte Test Pattern 2025</h3>
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Section</th>
+                            <th>No. of Questions</th>
+                            <th>Sectional Timing</th>
+                            <th>Cut Off</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td>Quants and Logical</td>
+                            <td>22 Questions</td>
+                            <td>90 min (Overall)</td>
+                            <td>11 Questions</td>
+                        </tr>
+                        <tr>
+                            <td>English</td>
+                            <td>13 Questions</td>
+                            <td>90 min (Overall)</td>
+                            <td>7 Questions</td>
+                        </tr>
+                        <tr>
+                            <td>Computer Fundamentals</td>
+                            <td>30 Questions</td>
+                            <td>90 min (Overall)</td>
+                            <td>11 Questions</td>
+                        </tr>
+                        <tr>
+                            <td>Coding</td>
+                            <td>2 Questions</td>
+                            <td>90 min (Overall)</td>
+                            <td>1 Question</td>
+                        </tr>
+                        <tr style="background: #f0f8ff; font-weight: bold;">
+                            <td>Total</td>
+                            <td>67 Questions</td>
+                            <td>90 min (Overall)</td>
+                            <td>30 Questions (Approx.)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            
+            <div class="round-card">
+                <h3><span class="round-number">1</span>Online Aptitude Test - 90 minutes</h3>
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><span class="icon">📝</span>Language Skills</h3>
+                        <ul>
+                            <li>10 MCQs</li>
+                            <li>3 Fill in the Blanks</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">🧠</span>General Aptitude</h3>
+                        <ul>
+                            <li>12 Reasoning Questions</li>
+                            <li>10 Quantitative Questions</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">💻</span>Computer Fundamentals</h3>
+                        <ul>
+                            <li>30 Questions</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">⚡</span>Coding</h3>
+                        <ul>
+                            <li>2 Questions</li>
+                            <li>Languages: C, C++, Java, Python</li>
+                        </ul>
+                    </div>
+                </div>
+                <p><strong>Total: 67 questions within 90 minutes</strong></p>
+            </div>
+
+            <div class="round-card">
+                <h3><span class="round-number">2</span>Technical and HR Round</h3>
+                <p>Single interview round lasting 15-25 minutes combining both technical and HR questions.</p>
+                
+                <div class="info-grid">
+                    <div class="info-card">
+                        <h3><span class="icon">🔧</span>Technical Focus Areas</h3>
+                        <ul>
+                            <li>Final year project discussion</li>
+                            <li>Technology stack used in projects</li>
+                            <li>Programming languages from resume</li>
+                            <li>Core engineering subjects</li>
+                            <li>Basic programming concepts</li>
+                        </ul>
+                    </div>
+                    <div class="info-card">
+                        <h3><span class="icon">👤</span>HR Focus Areas</h3>
+                        <ul>
+                            <li>Daily activities and routine</li>
+                            <li>Hobbies and interests</li>
+                            <li>Career dreams and aspirations</li>
+                            <li>Field of interest</li>
+                            <li>Personal background</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Topics Section -->
+    <section class="content-section" id="subjects">
+        <div class="content-container">
+            <h2 class="section-title">Preparation Topics</h2>
+            <div class="topics-grid">
+                <div class="topic-card">
+                    <h4>Quantitative Aptitude</h4>
+                    <ul class="topic-list">
+                        <li>LCM & HCF</li>
+                        <li>Divisibility</li>
+                        <li>Numbers, decimal fractions, and power</li>
+                        <li>Time & Work</li>
+                        <li>Pipes and Cisterns</li>
+                        <li>Averages</li>
+                        <li>Profit and Loss</li>
+                        <li>Simple and Compound Interest</li>
+                        <li>Time, Speed and Distance</li>
+                        <li>Problems on Trains</li>
+                        <li>Geometry, Coordinate Geometry</li>
+                        <li>Clocks & Calendar</li>
+                        <li>Logarithms</li>
+                        <li>Permutation and Combinations</li>
+                        <li>Probability</li>
+                        <li>Ratio & Proportion</li>
+                        <li>Algebra</li>
+                        <li>Surds & Indices</li>
+                        <li>Allegation & Mixtures</li>
+                        <li>Problem on Ages</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h4>Logical Reasoning</h4>
+                    <ul class="topic-list">
+                        <li>Deductive Reasoning</li>
+                        <li>Coding deductive logic</li>
+                        <li>Blood Relation</li>
+                        <li>Directional Sense</li>
+                        <li>Objective Reasoning</li>
+                        <li>Selection decision tables</li>
+                        <li>Inductive reasoning</li>
+                        <li>Analogy and Classification pattern recognition</li>
+                        <li>Coding pattern and Number series pattern recognition</li>
+                        <li>Odd Man Out</li>
+                        <li>Abductive Reasoning</li>
+                        <li>Seating Arrangements</li>
+                        <li>Data Arrangements</li>
+                        <li>Mathematical Orders</li>
+                        <li>Inferred Meaning</li>
+                        <li>Logical word sequence</li>
+                        <li>Statement and Conclusion</li>
+                        <li>Syllogism</li>
+                        <li>Data Sufficiency</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h4>English Language</h4>
+                    <ul class="topic-list">
+                        <li>Synonyms</li>
+                        <li>Antonyms</li>
+                        <li>Grammar</li>
+                        <li>Error Identification</li>
+                        <li>Sentence Improvement & Construction</li>
+                        <li>Tenses & Articles</li>
+                        <li>Proposition & Conjunctions</li>
+                        <li>Speech & Voices</li>
+                        <li>Reading Comprehension</li>
+                        <li>Comprehension ordering</li>
+                        <li>Selecting Words</li>
+                        <li>Sentence Selection</li>
+                        <li>Subject-Verb Agreement</li>
+                        <li>Contextual Vocabulary</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="java">
+                    <h4>Java Programming</h4>
+                    <ul class="topic-list">
+                        <li>Object-Oriented Programming</li>
+                        <li>Inheritance and Polymorphism</li>
+                        <li>Exception Handling</li>
+                        <li>Collections Framework</li>
+                        <li>Multithreading</li>
+                        <li>String Manipulation</li>
+                        <li>File I/O Operations</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="dbms">
+                    <h4>Database Management Systems</h4>
+                    <ul class="topic-list">
+                        <li>SQL Queries</li>
+                        <li>Normalization</li>
+                        <li>Joins and Subqueries</li>
+                        <li>Indexing</li>
+                        <li>Transactions and ACID Properties</li>
+                        <li>Stored Procedures</li>
+                        <li>Database Design</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="c-programming">
+                    <h4>C Programming</h4>
+                    <ul class="topic-list">
+                        <li>Pointers and Memory Management</li>
+                        <li>Data Structures</li>
+                        <li>File Handling</li>
+                        <li>Functions and Recursion</li>
+                        <li>Arrays and Strings</li>
+                        <li>Dynamic Memory Allocation</li>
+                        <li>Preprocessor Directives</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="python">
+                    <h4>Python Programming</h4>
+                    <ul class="topic-list">
+                        <li>Data Types and Variables</li>
+                        <li>Control Structures</li>
+                        <li>Functions and Modules</li>
+                        <li>Object-Oriented Programming</li>
+                        <li>Exception Handling</li>
+                        <li>File Operations</li>
+                        <li>Libraries and Frameworks</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="computer-networks">
+                    <h4>Computer Networks</h4>
+                    <ul class="topic-list">
+                        <li>OSI and TCP/IP Models</li>
+                        <li>Routing Protocols</li>
+                        <li>Network Security</li>
+                        <li>IP Addressing</li>
+                        <li>Network Topologies</li>
+                        <li>Error Detection and Correction</li>
+                        <li>Wireless Networks</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="operating-systems">
+                    <h4>Operating Systems</h4>
+                    <ul class="topic-list">
+                        <li>Process Management</li>
+                        <li>Memory Management</li>
+                        <li>File Systems</li>
+                        <li>Deadlock Handling</li>
+                        <li>CPU Scheduling</li>
+                        <li>Synchronization</li>
+                        <li>Virtual Memory</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card" id="software-engineering">
+                    <h4>Software Engineering</h4>
+                    <ul class="topic-list">
+                        <li>SDLC Models</li>
+                        <li>Requirements Engineering</li>
+                        <li>Software Design Patterns</li>
+                        <li>Testing Methodologies</li>
+                        <li>Version Control</li>
+                        <li>Project Management</li>
+                        <li>Quality Assurance</li>
+                    </ul>
+                </div>
+
+                <div class="topic-card">
+                    <h4>Computer Fundamentals</h4>
+                    <ul class="topic-list">
+                        <li>Testing</li>
+                        <li>Computer Science</li>
+                        <li>Networking & Cyber Security</li>
+                        <li>Cloud Computing</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Interview Tips Section -->
+    <section class="content-section" id="prev-papers">
+        <div class="content-container">
+            <h2 class="section-title">Interview Tips for Campus Placements</h2>
+            <p class="section-description">Cracking interviews is more than just answering questions right – it's about preparation, confidence, and how you present yourself. Here are some tried-and-tested tips to help you succeed:</p>
+            
+            <div class="tips-section">
+                <h3 class="subsection-title">1. Before the Interview</h3>
+                <ul class="tips-list">
+                    <li><strong>Research the Company:</strong> Understand the company's history, services, values, and recent news. Know their key products/clients.</li>
+                    <li><strong>Know the Role:</strong> Go through the job description carefully. Be clear on the required skills and responsibilities.</li>
+                    <li><strong>Brush Up on Basics:</strong> Revise core subjects, common programming questions (if tech role), and aptitude concepts.</li>
+                    <li><strong>Mock Interviews:</strong> Practice with friends or mentors. It helps reduce nervousness and improves articulation.</li>
+                    <li><strong>Prepare Your Resume:</strong> Know every single detail you've mentioned – you should be ready to explain it with examples.</li>
+                </ul>
+            </div>
+            
+            <div class="tips-section">
+                <h3 class="subsection-title">2. During the Interview</h3>
+                <ul class="tips-list">
+                    <li><strong>First Impressions Count:</strong> Dress neatly in formals, arrive on time, and greet with a confident smile.</li>
+                    <li><strong>Body Language:</strong> Sit upright, maintain eye contact, and avoid nervous habits like tapping or fidgeting.</li>
+                    <li><strong>Listen Carefully:</strong> Understand the question before answering. If unclear, politely ask for clarification.</li>
+                    <li><strong>Structure Your Answers:</strong> Use the STAR method (Situation, Task, Action, Result) for HR/behavioral questions.</li>
+                    <li><strong>Show Problem-Solving Approach:</strong> In technical rounds, explain your thought process – not just the final answer.</li>
+                    <li><strong>Be Honest:</strong> If you don't know something, admit it and try to reason logically. Don't bluff.</li>
+                </ul>
+            </div>
+            
+            <div class="tips-section">
+                <h3 class="subsection-title">3. After the Interview</h3>
+                <ul class="tips-list">
+                    <li><strong>Stay Positive:</strong> Even if one round doesn't go as planned, don't let it affect the next.</li>
+                    <li><strong>Follow-Up:</strong> If possible, send a polite thank-you email to appreciate the opportunity.</li>
+                    <li><strong>Reflect:</strong> Note the questions you struggled with. Prepare better for future interviews.</li>
+                </ul>
+            </div>
+            
+            <div class="tips-section">
+                <h3 class="subsection-title">4. Extra Pointers</h3>
+                <ul class="tips-list">
+                    <li>Keep a few smart questions ready for the interviewer (e.g., "What skills do you value most in this role?").</li>
+                    <li>Practice common HR questions like "Tell me about yourself", "Why should we hire you?", "Where do you see yourself in 5 years?".</li>
+                    <li>Balance confidence with humility – show eagerness to learn.</li>
+                </ul>
+                <p class="highlight-tip">✅ Remember: Companies don't just hire skills, they hire attitude, problem-solving ability, and cultural fit. Be yourself, stay calm, and showcase your best.</p>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Resume Templates Section -->
+    <section class="content-section resume-section" id="resume-templates">
+        <div class="resume-container">
+            <h2 class="section-title">Resume Templates</h2>
+            <p class="section-subtitle">Professional resume templates to help you stand out in your job application</p>
+            
+            <div class="resume-grid">
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">Academic CV</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Professional academic CV template ideal for research positions and graduate school applications. Features a clean, structured layout with sections for education, research, publications, and teaching experience.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/academic-cv-template.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">Deedy Resume</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">A clean, professional resume template with reversed styling that stands out from traditional formats. Perfect for tech positions with its modern design and clear organization of skills.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/deedy-resume-reversed.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">Mathematics Resume</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Resume template ideal for technical and mathematical fields. Features sections specifically designed to highlight analytical abilities, technical skills, and quantitative achievements.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/maths-volunteers.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">MTecks Resume</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Modern template specifically designed for IT professionals and software engineers. Features prominent sections for technical skills, projects, and professional experience in technology roles.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/mtecks-resume.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resume-grid">
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">NIT Patna Template</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">A comprehensive resume template with academic focus, featuring sections for education, technical skills, projects, and extracurricular activities. Well-structured for engineering graduates.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/nit-patna-resume-template-v2-dot-1.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">RenderCV Classic</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Classic, elegant resume format suitable for all industries. Features traditional sections with a clean, professional layout that highlights experience and skills in a reader-friendly format.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/rendercv-classic-theme.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">SB2Nov Theme</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Modern, streamlined resume template with minimalist design. Features concise sections for experience and education with bold headings and plenty of white space for easy scanning.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/rendercv-sb2nov-theme.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+                
+                <div class="resume-card">
+                    <div class="resume-card-header">
+                        <div class="resume-card-icon">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+                                <polyline points="14 2 14 8 20 8"></polyline>
+                                <line x1="16" y1="13" x2="8" y2="13"></line>
+                                <line x1="16" y1="17" x2="8" y2="17"></line>
+                                <polyline points="10 9 9 9 8 9"></polyline>
+                            </svg>
+                        </div>
+                        <h3 class="resume-card-title">Yuan's Template</h3>
+                    </div>
+                    <div class="resume-card-content">
+                        <p class="resume-card-description">Creative yet professional resume template with unique layout. Features a balanced design with effective use of typography and spacing to highlight your strengths and experience.</p>
+                    </div>
+                    <div class="resume-card-footer">
+                        <span class="resume-card-meta">PDF Format</span>
+                        <a href="/static/assets/documents/resumes/yuans-resume-template.pdf" target="_blank" class="resume-download-btn">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+                                <polyline points="7 10 12 15 17 10"></polyline>
+                                <line x1="12" y1="15" x2="12" y2="3"></line>
+                            </svg>
+                            Download
+                        </a>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="resume-tips-container">
+                <h3 class="resume-tips-title">
+                    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"></circle>
+                        <line x1="12" y1="16" x2="12" y2="12"></line>
+                        <line x1="12" y1="8" x2="12.01" y2="8"></line>
+                    </svg>
+                    Resume Tips for Job Applications
+                </h3>
+                <div class="resume-tips-grid">
+                    <div class="resume-tip-card tip-1">
+                        <h4>Structure & Format</h4>
+                        <p>Keep your resume to 1-2 pages with clean formatting. Use consistent fonts, bullet points, and adequate white space. Place the most important information at the top. Include your name, contact details, education, skills, work experience, and achievements.</p>
+                    </div>
+                    <div class="resume-tip-card tip-2">
+                        <h4>Content Optimization</h4>
+                        <p>Tailor your resume for each job application. Use relevant keywords from the job description. Quantify your achievements with numbers and percentages when possible. Highlight skills that directly relate to the position you're applying for.</p>
+                    </div>
+                    <div class="resume-tip-card tip-3">
+                        <h4>Professional Presentation</h4>
+                        <p>Proofread carefully to eliminate errors. Use action verbs to start bullet points. Focus on accomplishments rather than just responsibilities. Include relevant certifications, projects, and technical skills for IT positions.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Alumni Experience Section -->
+    <section class="content-section" id="alumni-experience">
+        <div class="content-container">
+            <h2 class="section-title">Alumni Experience</h2>
+            <p class="section-subtitle">Read about the interview experiences of students who successfully cleared Deloitte interviews</p>
+            
+            <link rel="stylesheet" href="/static/styles/alumni-experiences.css">
+            
+            <div class="alumni-experience-container">
+                <div class="alumni-tabs">
+                    <button class="alumni-tab active" data-target="exp-student1">Student 1</button>
+                    <button class="alumni-tab" data-target="exp-student2">Student 2</button>
+                </div>
+                
+                <div class="experience-content active" id="exp-student1">
+                    <div class="experience-card">
+                        <div class="student-id">21N31A6219</div>
+                        <ul class="experience-questions">
+                            <li><span class="question-number">1.</span> Tell me about your self</li>
+                            <li><span class="question-number">2.</span> Explain me about your recent project</li>
+                            <li><span class="question-number">3.</span> Challenges faced during your project</li>
+                            <li><span class="question-number">4.</span> How did you over come from it</li>
+                            <li><span class="question-number">5.</span> If you have remove one your team mate in WhatsApp reasons you will remove</li>
+                            <li><span class="question-number">6.</span> What are your prefered locations to work</li>
+                            <li><span class="question-number">7.</span> What is you fav subject</li>
+                            <li><span class="question-number">8.</span> What is your least fav subject</li>
+                        </ul>
+                    </div>
+                </div>
+                
+                <div class="experience-content" id="exp-student2">
+                    <div class="experience-card">
+                        <div class="student-id">21N31A0455</div>
+                        <ul class="experience-questions">
+                            <li><span class="question-number">1.</span> Introduction</li>
+                            <li><span class="question-number">2.</span> About Project</li>
+                            <li><span class="question-number">3.</span> What is ur position in your project team</li>
+                            <li><span class="question-number">4.</span> Who grouped your project I mean self selected or forcefully made a group</li>
+                            <li><span class="question-number">5.</span> Where do you want to see in 5 years</li>
+                            <li><span class="question-number">6.</span> What is your ambition</li>
+                            <li><span class="question-number">7.</span> What is your strength and weakness</li>
+                            <li><span class="question-number">8.</span> Explain weakness with real time situation</li>
+                            <li><span class="question-number">9.</span> What do u do in ur free time</li>
+                            <li><span class="question-number">10.</span> Any questions</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section class="resources-section content-section" id="resource-links" style="scroll-margin-top: 100px; background:#1A237E; color:#fff;">
+        <div class="content-container">
+            <h2 class="section-title" style="color: white;">Preparation Resources</h2>
+            <p style="font-size: 1.1rem; opacity: 0.9; margin-bottom: 40px;">Access these resources to enhance your preparation for Deloitte recruitment</p>
+            <div class="resources-grid">
+                <!-- Embedded YouTube Videos -->
+                <div class="resource-embed">
+                    <iframe style="width:100%; aspect-ratio:16/9; border:0; border-radius:10px;" src="https://www.youtube.com/embed/dckei4FDwrg?si=pSkIzqB8gy3aGbYG" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="resource-embed">
+                    <iframe style="width:100%; aspect-ratio:16/9; border:0; border-radius:10px;" src="https://www.youtube.com/embed/Gn52Syz0AsI?si=KwhCkD-Ne--DVcQi" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="resource-embed">
+                    <iframe style="width:100%; aspect-ratio:16/9; border:0; border-radius:10px;" src="https://www.youtube.com/embed/RVQjkN8USfY?si=k0FpY8qp0oQtgpIm" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+                <div class="resource-embed">
+                    <iframe style="width:100%; aspect-ratio:16/9; border:0; border-radius:10px;" src="https://www.youtube.com/embed/HCIBMLGRkOQ?si=Oqr_-U7Oyicq-DoL" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Campus2Careers</h3>
+                    <p>Your one-stop destination for all campus placement needs. Get comprehensive information about companies, interview processes, and preparation materials.</p>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/templates/index.html">Home</a></li>
+                        <li><a href="/templates/companies.html">Companies</a></li>
+
+                        <li><a href="/templates/prep.html">Prep Material</a></li>
+                        <li><a href="/templates/about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Top Companies</h4>
+                    <ul class="footer-links">
+                        <li><a href="/templates/company_pages/delloite.html">Deloitte</a></li>
+                        <li><a href="/templates/company_pages/hcl.html">TCS</a></li>
+                        <li><a href="/templates/company_pages/accenture.html">Accenture</a></li>
+                        <li><a href="/templates/copany_pages/capgemini.html">Capgemini</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p>MRCET Campus</p>
+                        <p>Hyderabad, Telangana</p>
+                        <p>Email: mrcet2004@gmail.com</p>
+                        <p>Phone: +91 7207034237</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2025 Campus2Careers. All rights reserved.</p>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <a href="https://www.youtube.com/user/deloittevideo/custom" class="social-link">YouTube</a>
+                    <a href="https://x.com/Deloitte" class="social-link">Twitter</a>
+                    <a href="https://www.instagram.com/deloitte" class="social-link">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const navbar = document.getElementById('navbar');
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', function() {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Scroll progress indicator
+        window.addEventListener('scroll', function() {
+            const scrollProgress = document.getElementById('scroll-progress');
+            const scrollTop = document.documentElement.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrollPercent = (scrollTop / scrollHeight) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // Content switching functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const sidebarLinks = document.querySelectorAll('.sidebar-nav a:not(.sidebar-dropdown a)');
+            const dropdownLinks = document.querySelectorAll('.sidebar-dropdown a');
+            const allSections = document.querySelectorAll('.content-section, .rounds-section, .technical-questions, .resources-section');
+            
+            // Function to hide all sections
+            function hideAllSections() {
+                allSections.forEach(section => {
+                    section.classList.remove('active');
+                });
+            }
+            
+            // Function to remove active class from all nav links
+            function removeActiveFromNavLinks() {
+                sidebarLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+                dropdownLinks.forEach(link => {
+                    link.classList.remove('active');
+                });
+            }
+            
+            // Function to show specific section
+            function showSection(sectionId) {
+                hideAllSections();
+                const targetSection = document.querySelector(sectionId);
+                if (targetSection) {
+                    targetSection.classList.add('active');
+                    // Smooth scroll to the section
+                    targetSection.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            }
+            
+            // Handle main navigation links
+            sidebarLinks.forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const href = this.getAttribute('href');
+                    
+                    // Skip dropdown parent links
+                    if (this.parentElement.classList.contains('dropdown') && !href.startsWith('#')) {
+                        return;
+                    }
+                    
+                    removeActiveFromNavLinks();
+                    this.classList.add('active');
+                    
+                    if (href.startsWith('#')) {
+                        showSection(href);
+                    }
+                });
+            });
+            
+            // Handle dropdown links
+            dropdownLinks.forEach(link => {
+                link.addEventListener('click', function (e) {
+                    const href = this.getAttribute('href');
+
+                    // Only prevent default for internal navigation links (starting with #)
+                    // Allow PDF links and external links to work normally
+                    if (href.startsWith('#')) {
+                        e.preventDefault();
+                        removeActiveFromNavLinks();
+                        this.classList.add('active');
+                        showSection(href);
+                    }
+                    // For PDF links and external links, let the browser handle them normally
+                });
+            });
+            
+            // Set default active state
+            const defaultLink = document.querySelector('a[href="#about-company"]');
+            if (defaultLink) {
+                defaultLink.classList.add('active');
+            }
+            
+            // Dropdown functionality for mobile
+            const dropdownItems = document.querySelectorAll('.sidebar-nav .dropdown');
+            
+            dropdownItems.forEach(item => {
+                const parentLink = item.querySelector('a');
+                const dropdown = item.querySelector('.sidebar-dropdown');
+                
+                if (window.innerWidth <= 768) {
+                    parentLink.addEventListener('click', function(e) {
+                        e.preventDefault();
+                        dropdown.style.display = dropdown.style.display === 'block' ? 'none' : 'block';
+                    });
+                }
+            });
+
+            // Close dropdowns when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.sidebar-nav .dropdown')) {
+                    dropdownItems.forEach(item => {
+                        const dropdown = item.querySelector('.sidebar-dropdown');
+                        if (window.innerWidth <= 768) {
+                            dropdown.style.display = 'none';
+                        }
+                    });
+                }
+            });
+        });
+    </script>
+    <script src="/scripts/alumni-experiences.js"></script>
+</body>
+</html>

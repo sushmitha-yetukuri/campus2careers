@@ -1,0 +1,8 @@
+# Ignore development files
+.vscode/
+.zencoder/
+README.md
+changes_preview.html
+test_placement.html
+trend_comparison.html
+public/

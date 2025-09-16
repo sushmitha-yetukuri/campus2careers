@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prep Material - Campus2Campus</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/static/styles/index.css">
+    <style>
+        /* Additional styles specific to prep page */
+        .prep-hero {
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            color: var(--white);
+            padding: 100px 0 80px;  /* Reduced padding to make the section shorter */
+            position: relative;
+            overflow: hidden;
+        }
+
+        .prep-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)"/></svg>');
+            opacity: 0.3;
+        }
+
+        .prep-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .subject-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .subject-card {
+            background: var(--white);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 8px 32px var(--shadow);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .subject-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--secondary-blue));
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .subject-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(26, 35, 126, 0.15);
+        }
+
+        .subject-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .subject-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            color: var(--white);
+            font-size: 1.2rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .subject-title {
+            font-size: 1.5rem;
+            font-weight: 600;
+            color: var(--primary-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .subject-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.6;
+        }
+
+        .subject-stats {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .stat-item {
+            background: var(--light-gray);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            color: var(--dark-gray);
+            font-weight: 500;
+        }
+
+        .view-details-btn {
+            background: linear-gradient(135deg, var(--secondary-blue), var(--accent-blue));
+            color: var(--white);
+            border: none;
+            padding: 0.75rem 1.5rem;
+            border-radius: 8px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .view-details-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(33, 150, 243, 0.3);
+        }
+
+
+
+        /* Tips Section */
+        .tips-section {
+            background: var(--light-gray);
+            padding: 4rem 0;
+            margin-top: 4rem;
+        }
+
+        .tips-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .tip-card {
+            background: var(--white);
+            padding: 2rem;
+            border-radius: 12px;
+            box-shadow: 0 4px 16px var(--shadow);
+            text-align: center;
+        }
+
+        .tip-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, var(--accent-blue), var(--secondary-blue));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            color: var(--white);
+            font-weight: 700;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .prep-hero {
+                padding: 60px 0 40px;
+            }
+
+            .subject-grid {
+                grid-template-columns: 1fr;
+                gap: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation Bar -->
+    <nav class="navbar" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">
+                <h2>Campus2Careers</h2>
+            </div>
+            <ul class="nav-menu" id="nav-menu">
+                <li class="nav-item">
+                    <a href="/templates/index.html#home" class="nav-link">Home</a>
+                </li>
+                <li class="nav-item dropdown">
+                    <a href="/templates/companies.html" class="nav-link">Companies</a>
+                    <div class="dropdown-menu">
+                        <a href="/templates/company_pages/delloite.html" class="dropdown-item">
+                            <img src="../static/assets/logos/deloitte.jpg" alt="Deloitte">
+                            Deloitte
+                        </a>
+                        <a href="/templates/company_pages/accenture.html" class="dropdown-item">
+                            <img src="../static/assets/logos/accenture.jpg" alt="Accenture">
+                            Accenture
+                        </a>
+                        <a href="/templates/company_pages/tcs.html" class="dropdown-item">
+                            <img src="../static/assets/logos/tcs.jpg" alt="TCS">
+                            TCS
+                        </a>
+                        <a href="/templates/company_pages/hcl.html" class="dropdown-item">
+                            <img src="../static/assets/logos/hcl-technologies.jpg" alt="HCL Tech">
+                            HCL Tech
+                        </a>
+                        <a href="/templates/company_pages/capgemini.html" class="dropdown-item">
+                            <img src="../static/assets/logos/capgemini.jpg" alt="Capgemini">
+                            Capgemini
+                        </a>
+                        <a href="/templates/company_pages/tech_mahindra.html" class="dropdown-item">
+                            <img src="../static/assets/logos/techmahindra.jpg" alt="Tech Mahindra">
+                            Tech Mahindra
+                        </a>
+                        <a href="/templates/company_pages/cognizant.html" class="dropdown-item">
+                            <img src="../static/assets/logos/cognizant.jpg" alt="Cognizant">
+                            Cognizant
+                        </a>
+                        <div class="dropdown-divider"></div>
+                        <a href="/templates/companies.html" class="dropdown-item view-all">
+                            View All Companies →
+                        </a>
+                    </div>
+                </li>
+
+                <li class="nav-item">
+                    <a href="/templates/prep.html" class="nav-link active">Prep Material</a>
+                </li>
+                <li class="nav-item">
+                    <a href="/templates/about.html" class="nav-link">About</a>
+                </li>
+            </ul>
+            <div class="hamburger" id="hamburger">
+                <span class="bar"></span>
+                <span class="bar"></span>
+                <span class="bar"></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Scroll Progress Indicator -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+
+    <!-- Hero Section -->
+    <section class="prep-hero">
+        <div class="prep-container">
+            <div style="padding-top: 25px;"></div> <!-- Extra space at top to lower content -->
+            <h1 style="font-size: 3.2rem; font-weight: 700; margin-bottom: 1.5rem; text-align: center;">
+                Preparation Materials
+            </h1>
+            <p style="font-size: 1.3rem; text-align: center; opacity: 0.9; max-width: 700px; margin: 0 auto 1.5rem auto; line-height: 1.6;">
+                Master your interview skills with our comprehensive preparation resources, practice questions, and expert guidance.
+            </p>
+            <div style="height: 20px;"></div> <!-- Extra space at bottom -->
+        </div>
+    </section>
+
+    <!-- Main Content -->
+    <section style="padding: 4rem 0;">
+        <div class="prep-container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 3rem; color: var(--primary-blue);">
+                Core Subjects & Interview Preparation
+            </h2>
+            
+            <div class="subject-grid" id="subjects-container">
+                <!-- Subject cards will be dynamically inserted here -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Tips Section -->
+    <section class="tips-section">
+        <div class="prep-container">
+            <h2 class="section-title" style="text-align: center; margin-bottom: 2rem; color: var(--primary-blue);">
+                Interview Success Tips
+            </h2>
+            <div class="tips-grid">
+                <div class="tip-card">
+                    <div class="tip-icon">📚</div>
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Study Smart</h3>
+                    <p>Focus on understanding concepts rather than memorizing. Practice coding problems daily and review fundamental concepts regularly.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">💬</div>
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Communication</h3>
+                    <p>Practice explaining your thought process clearly. Good communication skills are as important as technical knowledge.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">🎯</div>
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Mock Interviews</h3>
+                    <p>Participate in mock interviews with peers. This helps build confidence and identifies areas for improvement.</p>
+                </div>
+                <div class="tip-card">
+                    <div class="tip-icon">⏰</div>
+                    <h3 style="color: var(--primary-blue); margin-bottom: 1rem;">Time Management</h3>
+                    <p>Practice solving problems within time constraints. Learn to prioritize and manage your time effectively during interviews.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <div class="footer-logo">
+                        <h3>Campus2Careers</h3>
+                        <p>Your One-Stop Destination for All Campus Placements</p>
+                    </div>
+                    <div class="footer-description">
+                        <p>Empowering students to achieve their career goals through comprehensive placement preparation, industry connections, and personalized guidance.</p>
+                    </div>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/templates/index.html">Home</a></li>
+                        <li><a href="/templates/companies.html">Companies</a></li>
+                        <li><a href="/templates/prep.html">Prep Material</a></li>
+                        <li><a href="/templates/about.html">About</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Resources</h4>
+                    <ul class="footer-links">
+                        <li><a href="#" onclick="openSubject('java')">Java Programming</a></li>
+                        <li><a href="#" onclick="openSubject('python')">Python Programming</a></li>
+                        <li><a href="#" onclick="openSubject('os')">Operating Systems</a></li>
+                        <li><a href="#" onclick="openSubject('dbms')">DBMS</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-section">
+                    <h4>Contact Info</h4>
+                    <div class="contact-info">
+                        <p>📧 mrcet2004@gmail.com</p>
+                        <p>📞 +91 7207034237</p>
+                        <p>📍 mrcet-campus, maisammaguda, Secunderabad</p>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="copyright">
+                        <p>&copy; 2025 Campus2Careers. All rights reserved.</p>
+                    </div>
+                </div>
+                <div class="footer-social">
+                    <a href="https://x.com/mrcetofficial" class="social-link">Twitter</a>
+                    <a href="https://www.instagram.com/mrcetofficial/?hl=en" class="social-link">Instagram</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Subject data - Updated to match available PDFs
+        const subjectsData = [
+            {
+                id: 'c-programming',
+                name: 'C Programming',
+                icon: 'C',
+                description: 'Master the fundamentals of C programming language including syntax, data structures, and algorithms.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/C-PROGRAMMING MATERIAL-1.pdf',
+                stats: ['Core Concepts', 'Practical Examples', 'Interview Ready']
+            },
+            {
+                id: 'dbms',
+                name: 'Database Management',
+                icon: 'DB',
+                description: 'Master database concepts including SQL, normalization, ACID properties, and transaction management.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/DBMS Interview Preparation Material.pdf',
+                stats: ['SQL Queries', 'Database Design', 'Interview Questions']
+            },
+            {
+                id: 'fullstack',
+                name: 'Full Stack Development',
+                icon: 'FS',
+                description: 'Complete guide to full stack development covering frontend, backend, and database technologies.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/Full-Stack-Development1.pdf',
+                stats: ['Frontend & Backend', 'Modern Technologies', 'Project Based']
+            },
+            {
+                id: 'java',
+                name: 'Java Programming',
+                icon: 'JAVA',
+                description: 'Comprehensive Java programming guide covering OOP concepts, collections, and advanced topics.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/JAVA MATERIAL.pdf',
+                stats: ['OOP Concepts', 'Collections', 'Advanced Topics']
+            },
+            {
+                id: 'os',
+                name: 'Operating Systems',
+                icon: 'OS',
+                description: 'Understand core OS concepts including processes, threads, memory management, and synchronization.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/OS MATERIAL.pdf',
+                stats: ['Process Management', 'Memory Management', 'System Calls']
+            },
+            {
+                id: 'python',
+                name: 'Python Programming',
+                icon: 'PY',
+                description: 'Learn Python programming from basics to advanced concepts including data structures and libraries.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/PYTHON MATERIAL.pdf',
+                stats: ['Python Basics', 'Data Structures', 'Libraries & Frameworks']
+            },
+            {
+                id: 'software-engineering',
+                name: 'Software Engineering',
+                icon: 'SE',
+                description: 'Software development lifecycle, methodologies, testing, and project management concepts.',
+                pdfUrl: '/static/assets/documents/PrepMaterial/SOFTWARE-ENGINEERING MATERIAL.pdf',
+                stats: ['SDLC', 'Testing Methods', 'Project Management']
+            }
+        ];
+
+        // DOM elements
+        const subjectsContainer = document.getElementById('subjects-container');
+
+        // Render subject cards
+        function renderSubjects() {
+            subjectsContainer.innerHTML = '';
+            
+            subjectsData.forEach(subject => {
+                const card = document.createElement('div');
+                card.className = 'subject-card';
+                card.style.cursor = 'pointer';
+                card.innerHTML = `
+                    <div class="subject-icon">${subject.icon}</div>
+                    <h3 class="subject-title">${subject.name}</h3>
+                    <p class="subject-description">${subject.description}</p>
+                    <div class="subject-stats">
+                        ${subject.stats.map(stat => `<span class="stat-item">${stat}</span>`).join('')}
+                    </div>
+                    <button class="view-details-btn" onclick="openPDF('${subject.pdfUrl}')">
+                        View Material
+                    </button>
+                `;
+                
+                // Make entire card clickable
+                card.addEventListener('click', (e) => {
+                    // Don't trigger if button was clicked (button has its own handler)
+                    if (e.target.tagName !== 'BUTTON') {
+                        openPDF(subject.pdfUrl);
+                    }
+                });
+                
+                subjectsContainer.appendChild(card);
+            });
+        }
+
+        // Function to open PDF in new tab
+        function openPDF(pdfUrl) {
+            window.open(pdfUrl, '_blank');
+        }
+
+        // Helper function for footer links
+        function openSubject(subjectId) {
+            const subject = subjectsData.find(s => s.id === subjectId);
+            if (subject) {
+                openPDF(subject.pdfUrl);
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSubjects();
+        });
+
+        // Navbar scroll effect (reusing from main site)
+        window.addEventListener('scroll', () => {
+            const navbar = document.getElementById('navbar');
+            const scrollProgress = document.getElementById('scroll-progress');
+            
+            if (window.scrollY > 50) {
+                navbar.classList.add('scrolled');
+            } else {
+                navbar.classList.remove('scrolled');
+            }
+
+            // Update scroll progress
+            const scrollPercent = (window.scrollY / (document.documentElement.scrollHeight - window.innerHeight)) * 100;
+            scrollProgress.style.width = scrollPercent + '%';
+        });
+
+        // Mobile menu toggle (reusing from main site)
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('nav-menu');
+
+        hamburger.addEventListener('click', () => {
+            hamburger.classList.toggle('active');
+            navMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        document.querySelectorAll('.nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                hamburger.classList.remove('active');
+                navMenu.classList.remove('active');
+            });
+        });
+    </script>
+</body>
+</html>
